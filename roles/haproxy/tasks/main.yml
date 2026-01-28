@@ -1,0 +1,20 @@
+---
+- name: Installer HAProxy
+  ansible.builtin.apt:
+    name: haproxy
+    state: present
+  become: yes
+
+- name: Déployer la configuration HAProxy
+  ansible.builtin.template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+  notify: Restart HAProxy
+  become: yes
+
+- name: Activer et démarrer HAProxy
+  ansible.builtin.service:
+    name: haproxy
+    enabled: yes
+    state: started
+  become: yes

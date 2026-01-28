@@ -1,0 +1,21 @@
+---
+- name: Install web server packages
+  ansible.builtin.apt:
+    name: 
+      - nginx
+    state: present
+    update_cache: yes
+
+- name: Copy website files
+  ansible.builtin.copy:
+    src: ../../files/index.html
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: '0644'
+
+- name: Ensure nginx is running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes
